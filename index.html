@@ -6,63 +6,77 @@
     <title>老妈母亲节快乐</title>
     <style>
         :root { --main-pink: #ffb6c1; --dark-pink: #ff69b4; }
-        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; font-family: "Microsoft YaHei", sans-serif; }
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background-color: #fffaf0; font-family: "Microsoft YaHei", sans-serif; }
         
-        /* 页面切换控制 */
-        .page { width: 100%; height: 100%; position: absolute; top: 0; left: 0; transition: opacity 1s ease; }
-        .hidden { opacity: 0; pointer-events: none; }
+        .page { width: 100%; height: 100%; position: absolute; top: 0; left: 0; transition: opacity 0.8s ease; z-index: 1; }
+        .hidden { opacity: 0; pointer-events: none; z-index: 0; }
 
-        /* 第一页：掉落动效 */
-        #page1 { background-color: #fffaf0; display: flex; flex-direction: column; align-items: center; }
-        .hanging-container { display: flex; gap: 15px; margin-top: 50px; }
-        .char-box { display: flex; flex-direction: column; align-items: center; animation: drop 1.5s ease-out forwards; opacity: 0; }
-        .rope { width: 2px; height: 100px; background: #8b4513; position: relative; }
-        .rope::after { content: ''; position: absolute; bottom: -5px; left: -4px; width: 10px; height: 10px; background: #8b4513; border-radius: 50%; }
+        /* --- 第一页：全屏漂浮与掉落文字 --- */
+        #page1 { display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
+        
+        /* 掉落文字容器 */
+        .hanging-container { display: flex; gap: 8px; margin-top: -100px; flex-wrap: wrap; justify-content: center; padding: 0 10px; z-index: 10; }
+        .char-box { display: flex; flex-direction: column; align-items: center; animation: drop 1.2s ease-out forwards; opacity: 0; }
+        .rope { width: 2px; height: 70px; background: #8b4513; }
         .char { 
-            font-size: 2.5rem; font-weight: bold; padding: 10px; border-radius: 15px;
-            color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); margin-top: -5px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            font-size: 2rem; font-weight: bold; padding: 10px; border-radius: 12px;
+            color: white; text-shadow: 1px 1px 3px rgba(0,0,0,0.2); margin-top: -2px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
         }
+
         @keyframes drop {
-            0% { transform: translateY(-200px); opacity: 0; }
-            70% { transform: translateY(20px); }
+            0% { transform: translateY(-180px); opacity: 0; }
             100% { transform: translateY(0); opacity: 1; }
         }
 
-        /* 装饰图案 */
-        .deco { position: absolute; font-size: 2rem; animation: float 3s infinite ease-in-out; }
-        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        /* 漂浮装饰图案 - 铺满全屏 */
+        .deco-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 2; overflow: hidden; pointer-events: none; }
+        .deco { position: absolute; animation: float infinite ease-in-out; opacity: 0.8; }
+        
+        @keyframes float { 
+            0%, 100% { transform: translateY(0) rotate(0deg); } 
+            50% { transform: translateY(-30px) rotate(15deg); } 
+        }
 
         /* 信封按钮 */
-        .envelope-wrapper { position: absolute; bottom: 10%; cursor: pointer; text-align: center; }
-        .envelope { width: 120px; height: 80px; background: var(--main-pink); border-radius: 0 0 10px 10px; position: relative; border: 2px solid var(--dark-pink); }
-        .envelope::before { content: ''; position: absolute; top: -50px; left: -2px; border-left: 62px solid transparent; border-right: 62px solid transparent; border-bottom: 52px solid var(--main-pink); }
-        .click-text { margin-top: 15px; color: var(--dark-pink); font-weight: bold; animation: pulse 1.5s infinite; }
-        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        .envelope-wrapper { position: absolute; bottom: 10%; cursor: pointer; text-align: center; z-index: 20; width: 100%; display: flex; flex-direction: column; align-items: center; }
+        .envelope { width: 110px; height: 75px; background: var(--main-pink); border-radius: 0 0 10px 10px; position: relative; border: 2px solid var(--dark-pink); }
+        .envelope::before { content: ''; position: absolute; top: -48px; left: -2px; border-left: 57px solid transparent; border-right: 57px solid transparent; border-bottom: 50px solid var(--main-pink); }
+        .click-text { margin-top: 15px; color: var(--dark-pink); font-weight: bold; font-size: 1.3rem; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
 
-        /* 第二页：背景与信件 */
+        /* --- 第二页：修复背景图 --- */
         #page2 { 
-            background: url('bg_image.jpg') no-repeat center center; 
-            background-size: cover; display: flex; justify-content: center; align-items: center;
+            /* 重点修复：确保图片路径正确 */
+            background: #fff url('bg_image.jpg') no-repeat center center; 
+            background-size: cover; 
+            display: flex; justify-content: center; align-items: center;
         }
         .letter-content { 
-            width: 85%; height: 70%; background: rgba(255, 255, 255, 0.85); 
-            padding: 30px; border-radius: 20px; border: 3px dashed var(--main-pink);
-            overflow-y: auto; line-height: 1.8; font-size: 1.1rem; color: #444;
-            box-sizing: border-box;
+            width: 88%; height: 80%; background: rgba(255, 255, 255, 0.92); 
+            padding: 30px; border-radius: 20px; border: 4px dashed var(--main-pink);
+            overflow-y: auto; line-height: 1.8; font-size: 1.1rem; color: #333;
+            box-sizing: border-box; box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            text-align: justify;
         }
     </style>
 </head>
 <body>
 
-    <audio id="bgm" src="music.mp3" loop></audio>
+    <audio id="bgm" src="music.mp3" preload="auto" loop></audio>
 
     <section id="page1" class="page">
-        <div class="hanging-container" id="dropContainer">
-            </div>
-        <div class="deco" style="top:20%; left:10%;">🌸</div>
-        <div class="deco" style="top:30%; right:15%; animation-delay: 0.5s;">💝</div>
-        <div class="deco" style="top:60%; left:15%; animation-delay: 1s;">🎈</div>
+        <div class="deco-container">
+            <div class="deco" style="top:10%; left:10%; font-size:3.5rem;">🌸</div>
+            <div class="deco" style="top:20%; right:10%; font-size:4rem; animation-delay:0.5s;">💝</div>
+            <div class="deco" style="top:50%; left:5%; font-size:3rem; animation-delay:1s;">🎈</div>
+            <div class="deco" style="bottom:25%; right:15%; font-size:3.8rem; animation-delay:1.5s;">⭐</div>
+            <div class="deco" style="bottom:10%; left:20%; font-size:3.2rem; animation-delay:0.2s;">🌈</div>
+            <div class="deco" style="top:40%; right:30%; font-size:2.5rem; animation-delay:0.8s;">🎁</div>
+            <div class="deco" style="bottom:40%; left:35%; font-size:2.8rem; animation-delay:1.2s;">🌸</div>
+        </div>
+
+        <div class="hanging-container" id="dropContainer"></div>
         
         <div class="envelope-wrapper" onclick="openLetter()">
             <div class="envelope"></div>
@@ -77,46 +91,55 @@
     <script>
         const text = "祝老妈母亲节快乐";
         const colors = ['#FFADAD', '#FFD6A5', '#FDFFB6', '#CAFFBF', '#9BF6FF', '#A0C4FF', '#BDB2FF', '#FFC6FF'];
-        const fullContent = `老妈母亲节快乐呀！首先感谢你作为母亲这么多年来的辛苦付出，老妈辛苦了！（这时候应该让昊昊给你捏捏肩）可能因为在外上学聚少离多，每次给你们打电话都感觉很开心。你每周问我忙不忙要不要打电话的时候，我都感觉很幸福。可能是母子同心，你总是能隔着电话听我说一句话就知道我是不是心情不好，我真的好感动啊。之前你生日的时候就想给你写信来着结果一直拖到现在母亲节。去年你来太原陪我那一阵我真的特别有安全感，老妈你给予了我太多爱，让我有了面对生活的底气。老妈我也爱你，希望你能天天开心，不管店里生意好不好，老弟成绩好不好都能吃好饭睡好觉身体健康，平安喜乐。老妈我爱你！`; [cite: 1]
+        const fullContent = `老妈母亲节快乐呀！首先感谢你作为母亲这么多年来的辛苦付出，老妈辛苦了！（这时候应该让昊昊给你捏捏肩）可能因为在外上学聚少离多，每次给你们打电话都感觉很开心。你每周问我忙不忙要不要打电话的时候，我都感觉很幸福。可能是母子同心，你总是能隔着电话听我说一句话就知道我是不是心情不好，我真的好感动啊。之前你生日的时候就想给你写信来着结果一直拖到现在母亲节。去年你来太原陪我那一阵我真的特别有安全感，老妈你给予了我太多爱，让我有了面对生活的底气。老妈我也爱你，希望你能天天开心，不管店里生意好不好，老弟成绩好不好都能吃好饭睡好觉身体健康，平安喜乐。老妈我爱你！`;
 
-        // 生成第一页掉落字体
-        const container = document.getElementById('dropContainer');
-        text.split('').forEach((char, i) => {
-            const box = document.createElement('div');
-            box.className = 'char-box';
-            box.style.animationDelay = `${i * 0.2}s`;
-            box.innerHTML = `
-                <div class="rope"></div>
-                <div class="char" style="background:${colors[i % colors.length]}">${char}</div>
-            `;
-            container.appendChild(box);
-        });
+        // 容错处理：确保文件存在，防止第二页空白
+        window.onerror = function(msg, url, line) {
+            if (url.indexOf('bg_image.jpg') > -1) {
+                document.getElementById('page2').style.backgroundColor = "#fffaf0"; // 图片加载失败用纯色
+                console.log("背景图加载失败，请检查文件名");
+            }
+        };
 
-        // 页面跳转逻辑
+        window.onload = function() {
+            const container = document.getElementById('dropContainer');
+            if(container.children.length > 0) return; // 防止重复生成
+
+            text.split('').forEach((char, i) => {
+                const box = document.createElement('div');
+                box.className = 'char-box';
+                box.style.animationDelay = (i * 0.15) + 's';
+                box.innerHTML = '<div class="rope"></div><div class="char" style="background:'+colors[i % colors.length]+'">'+char+'</div>';
+                container.appendChild(box);
+            });
+        };
+
         function openLetter() {
-            // 播放音乐（解决移动端自动播放限制）
-            document.getElementById('bgm').play();
+            const audio = document.getElementById('bgm');
+            if (audio) {
+                audio.play().catch(function(e) { console.log("Audio play failed", e); });
+            }
             
             document.getElementById('page1').classList.add('hidden');
             document.getElementById('page2').classList.remove('hidden');
             
-            // 开始打字机效果
-            startTyping();
+            setTimeout(startTyping, 400);
         }
 
         function startTyping() {
             let i = 0;
             const target = document.getElementById('letterText');
+            target.innerHTML = ""; // 清空
+            target.scrollTop = 0; // 滚动回顶部
             const timer = setInterval(() => {
                 if (i < fullContent.length) {
                     target.innerHTML += fullContent.charAt(i);
                     i++;
-                    // 自动滚动到底部
                     target.scrollTop = target.scrollHeight;
                 } else {
                     clearInterval(timer);
                 }
-            }, 100); // 打字速度，单位毫秒
+            }, 70); 
         }
     </script>
 </body>
